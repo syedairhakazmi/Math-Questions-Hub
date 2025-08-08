@@ -111,4 +111,4 @@ Found a bug or want to add a new math problem?
 ---
 
 **Author:** [Syeda Irha Kazmi](https://github.com/syedairhakazmi)  
-📧 Email: i230029@nu.edu.pk
+📧 Email: irhaakazmi09@gmail.com
