@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Math Questions Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#17211d;--mute:#6c736d;--deep:#0f3d33;--gold:#b58a3c;--line:#e3d9c4}
+*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 6vw;background:#f6f1e7e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:700 24px 'Cormorant Garamond',serif;color:var(--deep)}.brand b{color:var(--gold);margin-right:8px}
+header nav a{margin-left:26px;font-weight:500;padding-bottom:4px;border-bottom:2px solid transparent}header nav a.on,header nav a:hover{border-color:var(--gold)}
+.page{padding:46px 6vw 70px;animation:in .5s ease}.page[hidden]{display:none}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 80% 30%,#1d6252,#0a2a23 70%);color:#f6f1e7;padding:80px 7%;min-height:460px;box-shadow:0 30px 60px -30px #0f3d3399}
+.hero canvas{position:absolute;right:0;top:0;width:55%;height:100%}.hero div{position:relative;max-width:520px}
+.hero h1{font-size:clamp(44px,6vw,78px)}.hero p{margin:18px 0 30px;color:#cfe0d8;font-size:18px}
+.btn{display:inline-block;font:600 15px Inter,sans-serif;border:1px solid var(--gold);border-radius:40px;padding:12px 28px;cursor:pointer;background:var(--gold);color:#fff;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -8px #b58a3c}.btn.ghost{background:none;color:inherit;margin-left:10px}
+.title{font-size:44px;color:var(--deep);margin:56px 0 6px}.page>.title:first-child{margin-top:0}.sub{color:var(--mute);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 22px 34px -22px #0f3d3388}
+.sym{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#1d6252,#0a2a23);color:#e9c987;font:700 24px 'Cormorant Garamond',serif;margin-bottom:16px}
+.card h3{font-size:23px}.card p{color:var(--mute);font-size:14px;margin-top:6px}
+input,textarea{width:100%;font:16px 'JetBrains Mono',monospace;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:6px}
+input:focus,textarea:focus{outline:2px solid var(--gold)}label{display:block;margin-bottom:18px;font-weight:600;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 28px}.chips button{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--card);border-radius:30px;padding:8px 18px;cursor:pointer}.chips button.on{background:var(--deep);color:#fff}
+.work{display:grid;grid-template-columns:240px 1fr 1fr;gap:24px;align-items:start}
+.side,.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}.side{padding:12px}
+.side a{display:block;padding:8px 14px;border-radius:10px;font-size:14px}.side a.on{background:var(--deep);color:#fff}
+.panel h2{font-size:34px;color:var(--deep)}.result{background:#0c2d26;color:#f2e6c9;border-color:#0c2d26;min-height:360px}
+.result h3{color:var(--gold);font-size:24px;margin-bottom:14px}pre{font:16px/1.8 'JetBrains Mono',monospace;white-space:pre;overflow:auto;max-height:55vh}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{text-align:center;color:var(--mute);padding:24px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:900px){.work{grid-template-columns:1fr}.side{display:none}.hero canvas{width:100%;opacity:.3}.btn.ghost{margin:10px 0 0}header nav a{margin:0 16px 0 0}}
+</style></head><body>
+<header><a class="brand" href="#home"><b>∑</b>Math Questions Hub</a><nav><a href="#home">Home</a><a href="#library">Library</a><a href="#solve">Workspace</a><a href="#about">About</a></nav></header>
+
+<section class="page" id="home"><div class="hero"><canvas id="art" aria-hidden="true"></canvas><div><h1>Where numbers become art</h1>
+<p><span id="count"></span> interactive programs, from a simple calculator to prime spirals and matrices.</p>
+<a class="btn" href="#library">Explore the library</a><a class="btn ghost" href="#solve">Open workspace</a></div></div>
+<h2 class="title">Collections</h2><p class="sub">Choose where to begin.</p><div class="grid" id="cats"></div></section>
+
+<section class="page" id="library" hidden><h2 class="title">Library</h2><p class="sub">Every program in one place.</p>
+<input id="q" placeholder="Search programs" aria-label="Search programs"><div class="chips" id="chips"></div><div class="grid" id="cards"></div></section>
+
+<section class="page" id="solve" hidden><div class="work"><aside class="side" id="side"></aside>
+<div class="panel"><h2 id="t"></h2><p class="sub" id="d"></p><div id="f"></div><button class="btn" id="go">Solve</button></div>
+<div class="panel result"><h3>Result</h3><pre id="out" aria-live="polite"></pre><button class="btn" id="copy" style="margin-top:18px">Copy result</button></div></div></section>
+
+<section class="page" id="about" hidden><h2 class="title">About</h2><p class="sub">A collection of classic programming exercises, made interactive.</p>
+<div class="grid"><div class="card"><div class="sym">1</div><h3>Pick</h3><p>Choose a program from the library.</p></div>
+<div class="card"><div class="sym">2</div><h3>Enter</h3><p>Change the sample values to your own.</p></div>
+<div class="card"><div class="sym">3</div><h3>Solve</h3><p>Press Solve or the Enter key to see the result.</p></div></div></section>
+<footer>Math Questions Hub</footer>
+<script>
+const nums=s=>{const a=s.trim().split(/[\s,]+/).map(Number);if(!s.trim()||a.some(x=>!isFinite(x)))throw'Enter numbers only.';return a};
+const num=s=>{const a=nums(s);if(a.length>1)throw'Enter one number.';return a[0]};
+const int=(s,min=-1e15,max=1e15)=>{const n=num(s);if(!Number.isInteger(n)||n<min||n>max)throw`Enter a whole number from ${min} to ${max}.`;return n};
+const mat=s=>{const m=s.trim().split('\n').map(nums);if(m.some(r=>r.length!==m.length))throw'Enter a square matrix, one row per line.';return m};
+const show=m=>m.map(r=>r.map(x=>String(x).padStart(4)).join('')).join('\n');
+const sum=a=>a.reduce((x,y)=>x+y,0),prime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+const fact=n=>{let f=1n;for(let i=2n;i<=BigInt(n);i++)f*=i;return f};
+const M='1 2 3\n4 5 6\n7 8 9';
+let quiz=null;
+const G={'Everyday maths':[
+['Simple Calculator','Add, subtract, multiply or divide.',[['First number','12'],['Operator + - * /','*'],['Second number','8']],(a,o,b)=>{a=num(a);b=num(b);o=o.trim();if(!['+','-','*','/'].includes(o))throw'Use + - * or /.';if(o=='/'&&!b)throw'The second number can’t be zero.';return`${a} ${o} ${b} = ${{'+':a+b,'-':a-b,'*':a*b,'/':a/b}[o]}`}],
+['Floating Point Division','Divide to three decimals.',[['Dividend','22'],['Divisor','7']],(a,b)=>{if(!num(b))throw'The divisor can’t be zero.';return`${num(a)} / ${num(b)} = ${(num(a)/num(b)).toFixed(3)}`}],
+['Formula Calculator','√(u·√i³·(i²−1)) ÷ (√(pi−2) + √(pi−1))',[['i (1 or more)','4']],s=>{const i=Math.abs(num(s)),u=1.234,p=3.334;if(i<1)throw'Use i of 1 or more so every root is real.';return'Result = '+Math.sqrt(u*Math.sqrt(i**3)*(i*i-1))/(Math.sqrt(p*i-2)+Math.sqrt(p*i-1))}],
+['Square and Cube','Three numbers, squared and cubed.',[['Three numbers','2 5 9']],s=>nums(s).map(x=>`${x}   square ${x*x}   cube ${x**3}`).join('\n')],
+['Multiplication Table','Write out a times table.',[['Number','7'],['Up to','12']],(a,b)=>Array.from({length:int(b,1,200)},(_,i)=>`${num(a)} × ${i+1} = ${num(a)*(i+1)}`).join('\n')],
+['Math Problem Generator','Practise with a random question.',[['Operator + - * /','+'],['Your answer (blank for a new question)','']],(o,a)=>{o=o.trim();if(quiz&&a.trim()){const ok=num(a)===quiz[1],r=ok?'Correct!':`Not quite. ${quiz[0]} = ${quiz[1]}`;quiz=null;return r}if(!'+-*/'.includes(o)||o.length!=1)throw'Use + - * or /.';let x=2+Math.random()*40|0,y=2+Math.random()*11|0;if(o=='/')x*=y;quiz=[`${x} ${o} ${y}`,{'+':x+y,'-':x-y,'*':x*y,'/':x/y}[o]];return`What is ${quiz[0]}?`}]],
+'Numbers':[
+['Even or Odd','Checked with a bitwise AND.',[['Number','41']],s=>{const n=int(s,-2e9,2e9);return`${n} is ${n&1?'odd':'even'}`}],
+['Prime Checker','Is it prime?',[['Number','97']],s=>{const n=int(s,0,1e12);return n<2?`${n} is neither prime nor composite`:`${n} is ${prime(n)?'':'not '}a prime number`}],
+['Prime Sum Pairs','Split a number into two primes.',[['Number','34']],s=>{const n=int(s,0,20000),r=[];for(let i=2;i<=n/2;i++)if(prime(i)&&prime(n-i))r.push(`${n} = ${i} + ${n-i}`);return r.join('\n')||'No prime pairs.'}],
+['Perfect Number','Do its divisors add up to it?',[['Number','28']],s=>{const n=int(s,1,1e7);let t=0;for(let i=1;i<=n/2;i++)if(n%i==0)t+=i;return`${n} is ${t==n?'':'not '}a perfect number (divisors sum to ${t})`}],
+['HCF Calculator','Highest common factor.',[['First','84'],['Second','36']],(a,b)=>{let x=int(a,1),y=int(b,1);while(y)[x,y]=[y,x%y];return'HCF = '+x}],
+['Factorial','Exact, even for large values.',[['Number','12']],s=>`${int(s,0,500)}! = ${fact(int(s,0,500))}`],
+['Factorial with Pointers','The pointer exercise, step by step.',[['Number','6']],s=>{let f=1,r=[];for(let i=1;i<=int(s,0,18);i++)r.push(`*p2 = ${f} × ${i} = ${f*=i}`);return[...r,'Factorial = '+f].join('\n')}],
+['Fibonacci Sequence','Is it a Fibonacci number?',[['Number','55']],s=>{const n=int(s,0,1e15),r=[0];let a=0,b=1;while(a<n){[a,b]=[b,a+b];r.push(a)}return a==n?'Sequence up to '+n+':\n'+r.join(', '):n+' is not a Fibonacci number.'}],
+['Number Classification','Count positives, negatives and zeros.',[['Values','4 -2 0 9 -7']],s=>{const a=nums(s);return`Positive: ${a.filter(x=>x>0).length}\nNegative: ${a.filter(x=>x<0).length}\nZero: ${a.filter(x=>x==0).length}`}],
+['Sum of Positives','Adds until a zero or negative value.',[['Values','5 8 12 0 3']],s=>{let t=0;for(const x of nums(s)){if(x<=0)break;t+=x}return'Sum = '+t}],
+['Sum of Five Values','Five numbers, one total.',[['Five numbers','1 2 3 4 5']],s=>{const a=nums(s);if(a.length!=5)throw'Enter exactly five numbers.';return'Sum = '+sum(a)}]],
+'Series and puzzles':[
+['Maclaurin Sine','Approximate sin x with a series.',[['x in radians','1.5708'],['Highest power','11']],(a,b)=>{const x=num(a),n=int(b,1,99);let t=x,v=0;for(let i=1;i<=n;i+=2){v+=t;t*=-x*x/((i+1)*(i+2))}return`sin(${x}) ≈ ${v}`}],
+['Pi by Infinite Series','Leibniz series until a term drops below 0.000001.',[],()=>{let v=0,d=1,g=1;while(1/(2*d-1)>=1e-6){v+=g/(2*d-1);g=-g;d++}return`π ≈ ${4*v}\nTerms used: ${d-1}`}],
+['Josephus Problem','Who is left standing?',[['People','41'],['Step','3']],(a,b)=>{let p=0;const n=int(a,1,1e6),k=int(b,1);for(let i=1;i<=n;i++)p=(p+k)%i;return'The last person is at position '+(p+1)}],
+['Prime Spiral','Primes marked on a square spiral.',[['Grid size','9']],s=>{const n=int(s,1,25),g=Array.from({length:n},()=>Array(n).fill(' '));let r=n>>1,c=(n-1)>>1,v=1,dr=0,dc=1,len=1,step=0,turn=0;while(v<=n*n){if(r>=0&&r<n&&c>=0&&c<n)g[r][c]=prime(v)?'P':'·';v++;r+=dr;c+=dc;if(++step==len){step=0;[dr,dc]=[-dc,dr];if(++turn%2==0)len++}}return g.map(x=>x.join('  ')).join('\n')}],
+['Balanced Brackets','Are ( ) [ ] { } matched?',[['Text','{[a+(b)]*2}']],s=>{const k=[];for(const c of s){if('([{'.includes(c))k.push(c);const i=')]}'.indexOf(c);if(i>=0&&k.pop()!='([{'[i])return'Not balanced'}return k.length?'Not balanced':'Balanced'}],
+['Crypto Profit Window','Best run in 60 days of price changes.',[['Price changes (blank for random)','']],s=>{const a=s.trim()?nums(s):Array.from({length:60},()=>(Math.random()*21|0)-10);if(a.length>5000)throw'Use up to 5000 values.';let best=0,l=0,h=-1,c=0,st=0;a.forEach((x,i)=>{c+=x;if(c>best){best=c;l=st;h=i}if(c<0){c=0;st=i+1}});return`Prices: ${a.join(' ')}\n\nMax profit: ${best}\n`+(best?`From index ${l} to ${h}`:'No profitable window')}]],
+'Arrays and matrices':[
+['Find Sum Pairs','Pairs that reach a target.',[['Array','2 7 4 5 3 6'],['Target','9']],(s,t)=>{const a=nums(s),r=[];t=num(t);if(a.length>2000)throw'Use up to 2000 values.';a.forEach((x,i)=>a.slice(i+1).forEach(y=>{if(x+y==t)r.push(`(${x}, ${y})`)}));return r.join('\n')||'No pairs found.'}],
+['Best Three in a Row','Largest sum of three neighbours.',[['Array','2 1 5 9 3 4']],s=>{const a=nums(s);if(a.length<3)throw'Enter at least three values.';const w=a.slice(2).map((_,i)=>a.slice(i,i+3)),b=w.reduce((p,q)=>sum(q)>sum(p)?q:p);return`[${b.join(', ')}]\nSum = ${sum(b)}`}],
+['Matrix Sum','Add two square matrices.',[['Matrix A',M],['Matrix B',M]],(a,b)=>{const x=mat(a),y=mat(b);if(x.length!=y.length)throw'Both matrices need the same size.';return show(x.map((r,i)=>r.map((v,j)=>v+y[i][j])))}],
+['Matrix Comparison','Are two matrices identical?',[['Matrix A',M],['Matrix B',M]],(a,b)=>JSON.stringify(mat(a))==JSON.stringify(mat(b))?'The matrices are identical':'The matrices are different'],
+['Matrix Transpose','Swap rows and columns.',[['Matrix',M]],s=>{const m=mat(s);return show(m[0].map((_,j)=>m.map(r=>r[j])))}],
+['Matrix Operations','Diagonals, middle row and column.',[['Matrix',M]],s=>{const m=mat(s),n=m.length,h=n>>1;return`${show(m)}\n\nLeft diagonal: ${m.map((r,i)=>r[i]).join(' ')}\nRight diagonal: ${m.map((r,i)=>r[n-1-i]).join(' ')}\nMiddle row sum: ${sum(m[h])}\nMiddle column sum: ${sum(m.map(r=>r[h]))}`}]]};
+const $=id=>document.getElementById(id),all=Object.values(G).flat(),cats=Object.keys(G);let cur,filter='All';
+const SYM=['±','÷','√','x²','×','?','½','P','p+q','6','∩','n!','*p','φ','±0','Σ+','Σ5','sin','π','J','@','{ }','₿','a+b','Σ3','A+B','A=B','Aᵀ','╳'];
+all.forEach((p,i)=>{p.id=i;p.sym=SYM[i]||'∑';p.cat=cats.find(c=>G[c].includes(p))});
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+function card(href,sym,title,desc){const a=el('a','card');a.href=href;a.append(el('div','sym',sym),el('h3','',title),el('p','',desc));return a}
+$('count').textContent=all.length;
+cats.forEach((c,i)=>{const a=card('#library',['±','ℕ','∞','▦'][i]||'∑',c,G[c].length+' programs');a.onclick=()=>{filter=c;draw()};$('cats').append(a)});
+['All',...cats].forEach(c=>{const b=el('button','',c);b.onclick=()=>{filter=c;draw()};$('chips').append(b)});
+function draw(){const s=$('q').value.toLowerCase();$('cards').textContent='';
+[...$('chips').children].forEach(b=>b.classList.toggle('on',b.textContent===filter));
+all.filter(p=>(filter==='All'||p.cat===filter)&&p[0].toLowerCase().includes(s)).forEach(p=>$('cards').append(card('#solve/'+p.id,p.sym,p[0],p[1])));
+if(!$('cards').children.length)$('cards').append(el('p','sub','No program matches that search.'))}
+$('q').oninput=draw;
+function load(p){if(cur===p)return;cur=p;$('t').textContent=p[0];$('d').textContent=p[1];$('out').textContent='Your answer will appear here.';$('f').textContent='';
+p[2].forEach(([n,v])=>{const l=el('label','',n),i=el(v.includes('\n')?'textarea':'input');i.value=v;if(i.rows)i.rows=3;l.append(i);$('f').append(l)});
+$('side').textContent='';G[p.cat].forEach(x=>{const a=el('a',x===p?'on':'',x[0]);a.href='#solve/'+x.id;$('side').append(a)})}
+const run=()=>{let r;try{r=cur[3](...[...$('f').querySelectorAll('input,textarea')].map(i=>i.value))}catch(e){r=String(e)}
+$('out').className=cur[0]==='Prime Spiral'?'':'wrap';$('out').textContent=r};
+$('go').onclick=run;$('f').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')run()};
+$('copy').onclick=()=>navigator.clipboard?.writeText($('out').textContent).then(()=>{$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy result',1500)});
+function route(){const[page,id]=(location.hash.slice(1)||'home').split('/'),name=['home','library','solve','about'].includes(page)?page:'home';
+document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==name);
+document.querySelectorAll('header nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+name));
+if(name==='solve')load(all[id]||cur||all[0]);if(name==='library')draw();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+// animated rose curves on the home page
+const cv=$('art'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function paint(t){const w=cv.width=cv.clientWidth,h=cv.height=cv.clientHeight,R=Math.min(w,h)*.44;
+if(w){g.translate(w/2,h/2);for(let k=0;k<7;k++){g.beginPath();for(let a=0;a<=6.3*5;a+=.02){const r=R*(1-k*.1)*Math.cos(7/5*a+t/4000+k*.25),x=r*Math.cos(a+t/20000),y=r*Math.sin(a+t/20000);a?g.lineTo(x,y):g.moveTo(x,y)}
+g.strokeStyle=`rgba(233,201,135,${.55-k*.06})`;g.stroke()}}if(!still)requestAnimationFrame(paint)}
+requestAnimationFrame(paint);
+</script></body></html>
